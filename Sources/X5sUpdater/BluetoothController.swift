@@ -19,7 +19,27 @@ final class BluetoothController: NSObject, ObservableObject, @preconcurrency CBC
     @Published var simulating = false
     @Published var progress = 0.0
     @Published var accepted = 0
-    @Published var image: FirmwareImage?
+    @Published private(set) var image: FirmwareImage?
+    @Published private(set) var stock503: FirmwareImage?
+    var ds4Enabled: Bool { stock503 != nil && image?.canRestoreDS4 == false }
+
+    func setDS4Enabled(_ enabled: Bool) {
+        guard !isActive, let stock503 else { return }
+        accepted = 0
+        progress = 0
+        simulationText = nil
+        do {
+            let target = enabled ? try stock503.restoringDS4() : stock503
+            image = target
+            log("Selected \(target.title), SHA-256 \(target.sha256).")
+        } catch {
+            image = nil
+            self.stock503 = nil
+            status = error.localizedDescription
+            log("PATCH ERROR: \(status)")
+        }
+    }
+
     @Published var fileName = "No file selected"
     @Published var firmware = "—"
     @Published var manufacturer = "—"
@@ -279,7 +299,7 @@ final class BluetoothController: NSObject, ObservableObject, @preconcurrency CBC
         guard canUpdate, let image, connected, control?.isNotifying == true else { return }
         session = OTASession(); framer = ResponseFramer(); accepted = 0; progress = 0; busy = true; ready = false
         activity = ProcessInfo.processInfo.beginActivity(options:[.userInitiated,.idleSystemSleepDisabled],reason:"Updating GameSir X5s firmware")
-        log("Selected \(fileName), SHA-256 \(image.sha256), device \(deviceName), firmware \(firmware).")
+        log("Source \(fileName), target \(image.title), SHA-256 \(image.sha256), device \(deviceName), firmware \(firmware).")
         apply(session!.start(image.bytes))
     }
     func chooseFile() {
@@ -290,13 +310,14 @@ final class BluetoothController: NSObject, ObservableObject, @preconcurrency CBC
     }
     private func load(_ url:URL) {
         guard !isActive else { return }
-        checking = true; image = nil; accepted = 0; progress = 0; fileName = url.lastPathComponent; simulationText = nil
+        checking = true; stock503 = nil; image = nil; accepted = 0; progress = 0; fileName = url.lastPathComponent; simulationText = nil
         log("Checking \(fileName).")
         Task { [weak self] in
             let result = await Task.detached { Result { try FirmwareImage(contentsOf:url) } }.value
             guard let self else { return }; self.checking = false
             switch result {
             case .success(let value):
+                self.stock503 = value.canRestoreDS4 ? value : nil
                 self.image = value; self.log("Verified \(value.title), \(value.bytes.count) bytes, \(value.checkedHeaders) headers, \(value.checkedPayloads) data checksums, SHA-256 \(value.sha256).")
             case .failure(let error): self.status = error.localizedDescription; self.log("FILE ERROR: \(error.localizedDescription)")
             }

@@ -166,6 +166,8 @@ final class CoreTests {
         expectEqual(image.checkedHeaders, 8)
         expectEqual(image.checkedPayloads, 5)
         expectTrue(!image.known)
+        expectTrue(!image.canRestoreDS4)
+        expectThrows(try image.restoringDS4())
         let reference = "fa6d64776a72faf042799dddb66420a33050ca94d3cf5ed230296e584859ebb0"
         expectTrue(FirmwareImage.catalog[reference] != nil)
     }
@@ -245,7 +247,7 @@ func expectThrows<T>(_ a:@autoclosure () throws -> T,file:StaticString = #filePa
 @main struct SelfTest {
     static func main() {
         let suite = CoreTests()
-        let tests: [(String,() throws -> Void)] = [
+        var tests: [(String,() throws -> Void)] = [
             ("testCRCReferenceVectors",suite.testCRCReferenceVectors),
             ("testSetupWireGoldenVector",suite.testSetupWireGoldenVector),
             ("testFramerFragmentedAndCoalesced",suite.testFramerFragmentedAndCoalesced),
@@ -302,6 +304,19 @@ func expectThrows<T>(_ a:@autoclosure () throws -> T,file:StaticString = #filePa
             ("testZIPCorruptDescriptorRejected",suite.testZIPCorruptDescriptorRejected),
             ("testMultipleNegotiatedBlockSizes",suite.testMultipleNegotiatedBlockSizes)
         ]
+        if let path = ProcessInfo.processInfo.environment["X5S_STOCK_503"] {
+            tests.append(("testDS4Patch", {
+                let stock = try FirmwareImage(contentsOf: URL(fileURLWithPath: path))
+                let original = stock.bytes
+                let patched = try stock.restoringDS4()
+                expectEqual(stock.bytes, original)
+                expectEqual(patched.sha256, "135ba8f25befbbd29fea24c6a30fe9524fe45e6fcf111797f20f6c712ac66afd")
+                expectTrue(!patched.canRestoreDS4)
+                expectThrows(try patched.restoringDS4())
+                let result = try OTASimulation.run(patched.bytes, blockSize: 400)
+                expectEqual(result.bytes, original.count)
+            }))
+        }
         for (name,test) in tests {
             let before = failures
             do { try test() } catch { recordFailure("\(name): \(error)") }

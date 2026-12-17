@@ -69,6 +69,14 @@ struct ContentView: View {
                 card("02", "Firmware") {
                     Button("Choose File…") { model.chooseFile() }.disabled(model.isActive)
                     Text(model.fileName).font(.system(size:12,design:.monospaced)).lineLimit(1).truncationMode(.middle)
+                    if model.stock503 != nil {
+                        Toggle("Restore DualShock 4 Support", isOn: Binding(
+                            get: { model.ds4Enabled },
+                            set: { model.setDS4Enabled($0) }
+                        ))
+                        .toggleStyle(.checkbox)
+                        .disabled(model.isActive)
+                    }
                     if let image = model.image {
                         Text(image.title).font(.system(size:13,weight:.medium)).foregroundStyle(ink)
                         Text("\(image.bytes.count.formatted()) bytes · \(image.checkedHeaders) headers verified").font(.caption).foregroundStyle(.secondary)

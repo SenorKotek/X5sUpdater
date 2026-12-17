@@ -9,8 +9,8 @@ public struct FirmwareImage: Sendable {
     public let checkedHeaders: Int
     public let checkedPayloads: Int
     public static let catalog: [String:String] = [
-        "01d1188a84ad7a4c6b17d65371d53f7e48ecf9f9c8c5f1f7c1ecc1687e97ce38": "GameSir 5.03 · Stock firmware",
-        "135ba8f25befbbd29fea24c6a30fe9524fe45e6fcf111797f20f6c712ac66afd": "5.03 DS4 · USB and wake from sleep · Experimental",
+        stock503Hash: "GameSir 5.03 · Stock firmware",
+        ds4Hash: "5.03 DS4 · USB and wake from sleep · Experimental",
         "f29be0da8b1cb182210b657696e12b163428570acf873d7c84e023953a0bef6e": "GameSir 5.01 · Stock firmware",
         "fa6d64776a72faf042799dddb66420a33050ca94d3cf5ed230296e584859ebb0": "5.01 DS4 r1 · Experimental patch",
         "9d6c1a1343a447b515c64ae67e5e2e7b60f2e741e2bf847dea6dd57510b43d36": "5.01 DS4 r3 · USB and wake from sleep · Experimental",
