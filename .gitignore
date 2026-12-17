@@ -1,0 +1,11 @@
+.build/
+.cache/
+.swiftpm/
+dist/
+.DS_Store
+*.bin
+*.log
+*.zip
+!Tests/X5sCoreTests/Fixtures/deflated.zip
+!Tests/X5sCoreTests/Fixtures/stored.zip
+!Tests/X5sCoreTests/Fixtures/descriptor.zip

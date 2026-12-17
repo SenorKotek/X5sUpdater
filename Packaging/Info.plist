@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleLocalizations</key><array><string>en</string></array>
+<key>CFBundleExecutable</key><string>X5sUpdater</string>
+<key>CFBundleIdentifier</key><string>local.kotek.x5supdater</string>
+<key>CFBundleName</key><string>X5s Updater</string>
+<key>CFBundleDisplayName</key><string>X5s Updater</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.4</string>
+<key>CFBundleVersion</key><string>5</string>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSBluetoothAlwaysUsageDescription</key><string>X5s Updater uses Bluetooth to find your GameSir X5s, check its firmware version and install updates you select.</string>
+<key>NSBluetoothPeripheralUsageDescription</key><string>X5s Updater uses Bluetooth to connect to your GameSir X5s and update its firmware.</string>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+</dict></plist>
