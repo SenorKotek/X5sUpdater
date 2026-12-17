@@ -21,6 +21,9 @@ Unzip the download and open **X5sUpdater.app**. The build is locally signed and 
 
 [Download the official GameSir X5s 5.03 firmware ZIP](https://ota.xiaoji.com/download/X5s-firmware-5.03.zip) from GameSir. This is the stock firmware. The optional patch is unofficial and experimental.
 
+> [!WARNING]
+> **This patch does not fix the existing issue where the controller occasionally disconnects from a phone.** In my experience, disconnects seem more frequent in DS4 mode than in Switch mode. I haven’t measured how often they occur in either mode.
+
 Open **Choose File…** and select the ZIP directly or its extracted `ota.bin`. The **Restore DualShock 4 Support** checkbox appears only for the exact stock 5.03 image and starts unchecked. Enable it before simulation. The build name should change to **5.03 DS4 · USB and wake from sleep · Experimental**.
 
 The patch restores three ways to select the controller’s existing DS4 profile.
